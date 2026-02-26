@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins;
+}
+
+body{
+  background:#eaeaea;
+}
+
+/* ================= CUSTOM TOP NAVBAR ================= */
+.custom-navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 30px;
+  background:rgb(121, 100, 100);
+  color:white;
+}
+
+.custom-navbar a{
+  color:rgb(13, 146, 212);
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.custom-navbar a:hover{
+  color:red;
+}
+
+/* ================= HERO TITLE ================= */
+.hero-title{
+  text-align:center;
+  margin:40px 0;
+}
+
+.hero-title h1{
+  font-size:48px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#226;
+}
+
+.hero-title p{
+  margin-top:10px;
+  font-size:18px;
+  color:#555;
+}
+
+/* ================= NAV LOGO ================= */
+.nav-logo{
+  height:100px;
+  width:auto;
+}
+
+/* ================= SLIDER ================= */
+.container{
+  width:90%;
+  max-width:1000px;
+  height:60vh;
+  margin:40px auto;
+  background:white;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 30px 50px #ccc;
+}
+
+.slide{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+.item{
+  width:200px;
+  height:300px;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  border-radius:20px;
+  background-size:cover;
+  background-position:center;
+  transition:0.5s;
+}
+
+/* Active slides */
+.slide .item:nth-child(1),
+.slide .item:nth-child(2){
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  border-radius:0;
+  transform:none;
+}
+
+.slide .item:nth-child(3){ left:50%; }
+.slide .item:nth-child(4){ left:calc(50% + 220px); }
+.slide .item:nth-child(n+5){ opacity:0; }
+
+/* ================= SLIDER CONTENT ================= */
+.content{
+  position:absolute;
+  top:50%;
+  left:80px;
+  transform:translateY(-50%);
+  color:white;
+  display:none;
+  max-width:500px;
+}
+
+.slide .item:nth-child(2) .content{
+  display:block;
+}
+
+.name{
+  font-size:40px;
+  font-weight:700;
+}
+
+.des{
+  margin:15px 0;
+  line-height:1.6;
+}
+
+.see-more{
+  border:2px solid white;
+  padding:10px 25px;
+  color:white;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.see-more:hover{
+  background:white;
+  color:black;
+}
+
+/* ================= SLIDER BUTTONS ================= */
+.button{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  z-index:10;
+}
+
+.button button{
+  padding:10px 18px;
+  border:1px solid black;
+  background:white;
+  cursor:pointer;
+  margin:0 5px;
+}
+
+.button button:hover{
+  background:red;
+  color:white;
+}
+
+/* ================= BOOKING SECTION ================= */
+.booking-section{
+  background:white;
+  max-width:600px;
+  width:90%;
+  margin:50px auto;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 10px 30px #ccc;
+}
+
+.booking-section h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.booking-section label{
+  display:block;
+  margin-top:15px;
+}
+
+.booking-section input,
+.booking-section select{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+}
+
+.booking-section button{
+  margin-top:20px;
+  padding:10px;
+  width:100%;
+  background:red;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#222;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* ================= MOBILE RESPONSIVENESS ================= */
+@media (max-width:768px){
+
+  /* Navbar */
+  .custom-navbar{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+
+  .custom-navbar a{
+    margin-left:0;
+  }
+
+  /* Hero */
+  .hero-title h1{
+    font-size:32px;
+  }
+
+  .hero-title p{
+    font-size:15px;
+  }
+
+  /* Slider */
+  .container{
+    height:70vh;
+  }
+
+  .item{
+    width:100%;
+    height:100%;
+    top:0;
+    left:0 !important;
+    transform:none;
+    border-radius:0;
+  }
+
+  .slide .item:nth-child(n+3){
+    display:none;
+  }
+
+  .content{
+    left:20px;
+    right:20px;
+  }
+
+  .name{
+    font-size:26px;
+  }
+
+  .des{
+    font-size:14px;
+  }
+}
+
+
+
